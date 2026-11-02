@@ -43,14 +43,14 @@ export const GO_MODE_CHOICES = [
 	{ id: GoMode.Clear, label: 'Clear' },
 ] as const satisfies DropdownChoice<GoMode>[]
 
-export const goModeOption: CompanionInputFieldDropdown<'mode', GoMode> = {
+export const goModeOption = {
 	id: 'mode',
 	type: 'dropdown',
 	label: 'Mode',
 	choices: GO_MODE_CHOICES,
 	default: GO_MODE_CHOICES[0].id,
 	expressionDescription: `Should return ${GoMode.Set} to set the prepared crosspoints, or ${GoMode.Clear} to clear them`,
-}
+} as const satisfies CompanionInputFieldDropdown<'mode', GoMode>
 
 export function isGoMode(value: unknown): value is GoMode {
 	return GO_MODE_CHOICES.some((choice) => choice.id === value)
